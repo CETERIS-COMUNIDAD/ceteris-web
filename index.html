@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ceteris Community | Potenciando el capital humano</title>
+  <meta name="description" content="Comunidad juvenil con sede en Ica: actividades presenciales en Ica y voluntariados nacionales e internacionales virtuales." />
+  <style>
+    :root {
+      --morado: #5E3A7D;
+      --morado-oscuro: #3F2954;
+      --fondo-lila: #EFEAF5;
+      --fondo-suave: #F7F4FB;
+      --blanco: #FFFFFF;
+      --plata: #E7E7E9;
+      --gris: #4A4B50;
+      --negro: #0A0B10;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #E6DDF2 0%, var(--fondo-lila) 38%, var(--fondo-suave) 100%);
+      color: var(--negro);
+      line-height: 1.6;
+    }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(94, 58, 125, 0.16);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 0; gap: 16px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--negro); font-weight: 700; }
+    .brand img { width: 42px; height: 42px; object-fit: contain; border-radius: 10px; }
+    .logo-fallback {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--morado), var(--morado-oscuro));
+      color: var(--plata); display: grid; place-items: center; font-weight: 800; font-size: 15px;
+    }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; color: var(--gris); font-weight: 600; font-size: 14px; }
+    .nav-links a:hover { color: var(--morado); }
+
+    /* Hero */
+    .hero { padding: 64px 0 48px; }
+    .hero-card {
+      background: linear-gradient(135deg, var(--morado) 0%, var(--morado-oscuro) 100%);
+      color: var(--blanco); border-radius: 24px; padding: 48px 36px;
+      box-shadow: 0 18px 40px rgba(63, 41, 84, 0.18);
+    }
+    .badge {
+      display: inline-block; background: rgba(231, 231, 233, 0.18);
+      color: var(--plata); padding: 6px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.15; margin-bottom: 14px; }
+    .hero p { max-width: 720px; color: var(--plata); font-size: 1.05rem; margin-bottom: 28px; }
+    .btn-cta {
+      display: inline-block; background: var(--blanco); color: var(--morado-oscuro);
+      font-weight: 800; font-size: 1.05rem; padding: 16px 30px; border-radius: 14px;
+      text-decoration: none; box-shadow: 0 10px 24px rgba(10, 11, 16, 0.22);
+      transition: transform 0.15s ease;
+    }
+    .btn-cta:hover { transform: translateY(-2px); }
+
+    /* Sections */
+    section { padding: 52px 0; }
+    h2 { font-size: 1.85rem; color: var(--morado-oscuro); margin-bottom: 10px; }
+    .lead { color: var(--gris); max-width: 760px; margin-bottom: 26px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--blanco); border-radius: 18px; padding: 24px;
+      border: 1px solid rgba(94, 58, 125, 0.14);
+      box-shadow: 0 8px 24px rgba(63, 41, 84, 0.06);
+    }
+    .tag {
+      display: inline-block; font-size: 12px; font-weight: 700;
+      color: var(--morado); background: var(--fondo-lila);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 6px; color: var(--negro); }
+
+    /* Organigrama */
+    .org-top { display: flex; justify-content: center; margin-bottom: 20px; }
+    .org-node {
+      background: var(--blanco); border: 2px solid var(--morado);
+      border-radius: 18px; padding: 22px 26px; text-align: center;
+      min-width: 260px; max-width: 340px;
+      box-shadow: 0 10px 26px rgba(63, 41, 84, 0.1);
+    }
+    .avatar-slot {
+      width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 12px;
+      background: var(--fondo-lila); border: 2px dashed var(--morado);
+      display: grid; place-items: center; color: var(--morado-oscuro);
+      font-size: 12px; font-weight: 700; overflow: hidden;
+    }
+    .avatar-slot img { width: 100%; height: 100%; object-fit: cover; }
+    .role { font-size: 13px; color: var(--morado); font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+
+    /* Join Box */
+    .join-box {
+      background: var(--blanco); border-radius: 22px; padding: 36px;
+      border: 1px solid rgba(94, 58, 125, 0.2); text-align: center;
+    }
+    .join-box .btn-cta { background: var(--morado); color: var(--blanco); margin-top: 16px; }
+
+    /* Footer */
+    footer {
+      background: var(--morado-oscuro); color: var(--plata);
+      padding: 36px 0; margin-top: 36px; font-size: 14px;
+    }
+    .footer-grid { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    footer a { color: var(--blanco); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#inicio">
+        <img src="logo.png" alt="Logo Ceteris Community" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+        <span class="logo-fallback" style="display:none;">CC</span>
+        <span>Ceteris Community</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#nosotros">Nosotros</a>
+        <a href="#actividades">Actividades</a>
+        <a href="#equipo">Junta Directiva</a>
+        <a href="#unete">Únete</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <div class="container hero">
+      <div class="hero-card">
+        <span class="badge">Sede principal en Ica · Presencial en Ica · Virtual nacional e internacional</span>
+        <h1>Potenciando el capital humano.</h1>
+        <p>
+          El talento está en todas partes; las oportunidades, todavía no. Conectamos a jóvenes con convocatorias,
+          formación e impacto real. Nuestras actividades presenciales se realizan en <strong>Ica</strong>, y nuestros
+          voluntariados son <strong>nacionales e internacionales en modalidad virtual</strong>.
+        </p>
+        <a class="btn-cta" href="https://docs.google.com/forms/d/1BfKzqkn1pLbeDrk_u7lA8tCCjg6JV-alUv3UYH9WNKU/viewform?chromeless=1" target="_blank" rel="noopener noreferrer">
+          Súmate al squad · Postula aquí
+        </a>
+      </div>
+    </div>
+
+    <section id="nosotros">
+      <div class="container">
+        <h2>¿Por qué Ceteris?</h2>
+        <p class="lead">
+          Viene de <em>ceteris paribus</em> («todo lo demás constante»): si dos jóvenes tienen el mismo mérito y esfuerzo,
+          el acceso oportuno a la información y a las redes marca la diferencia.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <span class="tag">Línea Social</span>
+            <h3>Educación e inclusión</h3>
+            <p>Iniciativas de apoyo comunitario, acompañamiento y desarrollo local.</p>
+          </div>
+          <div class="card">
+            <span class="tag">Línea Ambiental</span>
+            <h3>Sostenibilidad</h3>
+            <p>Acciones de reciclaje, educación ecológica y cuidado del entorno.</p>
+          </div>
+          <div class="card">
+            <span class="tag">Línea Económica</span>
+            <h3>Emprendimiento y finanzas</h3>
+            <p>Educación financiera, análisis aplicado y oportunidades profesionales.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="actividades">
+      <div class="container">
+        <h2>Actividades programadas</h2>
+        <p class="lead">Convocatorias abiertas, jornadas presenciales en Ica y próximas ediciones.</p>
+        <div class="grid-3">
+          <div class="card">
+            <span class="tag">Convocatoria abierta</span>
+            <h3>Voluntariado Ceteris</h3>
+            <p>Únete a las líneas Social, Ambiental o Económica. No necesitas experiencia previa; sí compromiso.</p>
+          </div>
+          <div class="card">
+            <span class="tag">Presencial · Ica</span>
+            <h3>Chocolatada Navideña — Tierra Prometida</h3>
+            <p>Jornada solidaria de Navidad para niñas y niños de Tierra Prometida, con chocolate, panetón y regalos.</p>
+          </div>
+          <div class="card">
+            <span class="tag">Próximamente</span>
+            <h3>Nueva actividad en agenda</h3>
+            <p>Pronto publicaremos fecha, modalidad y registro de nuestra siguiente iniciativa.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="equipo">
+      <div class="container">
+        <h2>Junta Directiva · Equipo Ceteris</h2>
+        <p class="lead">
+          Organigrama base. Cuando tengas las fotos, guárdalas en la misma carpeta (ej. <code>presidenta.jpg</code>)
+          y reemplaza el texto <code>Foto</code> por <code>&lt;img src="presidenta.jpg" alt="Sela Estefani Turpo Roque"&gt;</code>.
+        </p>
+
+        <div class="org-top">
+          <div class="org-node">
+            <div class="avatar-slot">Foto</div>
+            <div class="role">Presidenta</div>
+            <h3>Sela Estefani Turpo Roque</h3>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card" style="text-align:center;">
+            <div class="avatar-slot">Foto</div>
+            <div class="role">Vicepresidenta</div>
+            <h3>Zury Alejandra Darely Jara Paco</h3>
+          </div>
+          <div class="card" style="text-align:center;">
+            <div class="avatar-slot">Foto</div>
+            <div class="role">Secretaria General</div>
+            <h3>Jimena Cecilia Serrano de la Torre</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="unete">
+      <div class="container">
+        <div class="join-box">
+          <span class="tag">Generación Z con propósito</span>
+          <h2>¿Listo para convertir ideas en impacto?</h2>
+          <p class="lead" style="margin: 0 auto;">
+            Buscamos jóvenes responsables, curiosos y con ganas de construir comunidad desde Ica hacia el mundo.
+          </p>
+          <a class="btn-cta" href="https://docs.google.com/forms/d/1BfKzqkn1pLbeDrk_u7lA8tCCjg6JV-alUv3UYH9WNKU/viewform?chromeless=1" target="_blank" rel="noopener noreferrer">
+            Abrir formulario de inscripción
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>Ceteris Community</strong>
+        <p>Sede principal: Ica, Perú · Presencial en Ica · Voluntariados virtuales nacionales e internacionales.</p>
+      </div>
+      <div>
+        <p>Correo: <a href="mailto:ceteriscommunity@gmail.com">ceteriscommunity@gmail.com</a></p>
+        <p>
+          Canales:
+          <a href="https://www.instagram.com/ceteris_comunidad?avpt=MXNld2RsYTB5MDBzdQ==" target="_blank" rel="noopener noreferrer">Instagram</a> ·
+          <a href="https://whatsapp.com/channel/0029Vb864Zo2UPBJX4h6k40Y" target="_blank" rel="noopener noreferrer">Canal de WhatsApp</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
